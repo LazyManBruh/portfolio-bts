@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Veille technologique - Michel Iernila</title>
+		<link rel="icon" href="../images/favicon.ico">
+		<link rel="stylesheet" href="../css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="../index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="../index.html">Accueil</a></li>
+				<li><a href="formations.html">Formations</a></li>
+				<li><a href="experiences.html">Expériences</a></li>
+				<li><a href="competences.html">Compétences</a></li>
+				<li><a href="projets.html">Projets</a></li>
+				<li><a href="ctfs.html">CTFs</a></li>
+				<li><a href="veilles.html" class="actif">Veille techno</a></li>
+				<li><a href="centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<h1>Ma veille technologique</h1>
+			<p class="intro">
+				Pour moi, la veille technologique c'est rester informé des évolutions dans les domaines qui
+				m'intéressent.
+			</p>
+
+			<p>
+				Je m'intéresse surtout à la cybersécurité, aux réseaux, aux systèmes Linux et aux nouvelles
+				technologies. La cybersécurité évolue très vite : de nouvelles vulnérabilités sont découvertes
+				régulièrement et de nouveaux outils ou moyens de protection apparaissent.
+			</p>
+			<p>
+				C'est pour ça que je trouve important de suivre l'actualité, pour ne pas rester uniquement sur
+				ce qu'on apprend en cours.
+			</p>
+
+			<!-- une veille par mois depuis la rentree, cliquer ouvre la page detaillee -->
+			<h2>Mes veilles du mois</h2>
+			<p>Chaque mois, je choisis une actualité qui m'a marqué et je l'analyse plus en détail.</p>
+
+			<div class="veilles-mois">
+				<a class="carte-veille" href="veille-septembre-2026.html">
+					<span class="mois">Septembre 2026</span>
+					<h3>MikroTik : prise de contrôle des routeurs par SSH</h3>
+					<p>Deux failles de RouterOS permettent de se connecter en SSH sans mot de passe puis de devenir administrateur.</p>
+					<span class="lire">Lire la veille</span>
+				</a>
+
+				<a class="carte-veille" href="veille-octobre-2026.html">
+					<span class="mois">Octobre 2026</span>
+					<h3>PHP : deux failles critiques d'exécution de code</h3>
+					<p>Des failles dans PHP permettent d'exécuter du code à distance sur les serveurs Web non mis à jour.</p>
+					<span class="lire">Lire la veille</span>
+				</a>
+
+				<a class="carte-veille" href="veille-novembre-2026.html">
+					<span class="mois">Novembre 2026</span>
+					<h3>SSHole : une faille OpenSSH exploitée en 40 heures</h3>
+					<p>Sur Alpine Linux, un mot de passe trop long permettait de se connecter à certains comptes sans mot de passe.</p>
+					<span class="lire">Lire la veille</span>
+				</a>
+			</div>
+
+			<h2>Thèmes suivis</h2>
+			<div class="grille">
+				<div class="bloc">
+					<h3>Cybersécurité</h3>
+					<p>Attaques récentes, ransomwares, fuites de données et bonnes pratiques de protection.</p>
+				</div>
+				<div class="bloc">
+					<h3>Vulnérabilités</h3>
+					<p>Les failles publiées (CVE), leur gravité et les correctifs à appliquer.</p>
+				</div>
+				<div class="bloc">
+					<h3>Réseaux</h3>
+					<p>Nouvelles technologies réseau, évolution des protocoles et des équipements.</p>
+				</div>
+				<div class="bloc">
+					<h3>Administration systèmes</h3>
+					<p>Mises à jour de Windows Server et des distributions Linux, outils d'administration.</p>
+				</div>
+			</div>
+
+			<h2>Mes sources</h2>
+			<!-- sites que je consulte le plus -->
+			<div class="tableau">
+				<table>
+					<tr>
+						<th>Source</th>
+						<th>Type</th>
+						<th>Ce que j'y regarde</th>
+					</tr>
+					<tr>
+						<td><a href="https://www.cert.ssi.gouv.fr/" target="_blank">CERT-FR</a></td>
+						<td>Site officiel (ANSSI)</td>
+						<td>Alertes et avis de sécurité</td>
+					</tr>
+					<tr>
+						<td><a href="https://www.cybermalveillance.gouv.fr/" target="_blank">Cybermalveillance.gouv.fr</a></td>
+						<td>Site officiel</td>
+						<td>Actualités et sensibilisation</td>
+					</tr>
+					<tr>
+						<td><a href="https://www.it-connect.fr/" target="_blank">IT-Connect</a></td>
+						<td>Site d'actualité / tutoriels</td>
+						<td>Systèmes, réseaux, sécurité</td>
+					</tr>
+					<tr>
+						<td><a href="https://www.bleepingcomputer.com/" target="_blank">BleepingComputer</a></td>
+						<td>Site d'actualité (anglais)</td>
+						<td>Cyberattaques et vulnérabilités</td>
+					</tr>
+					<tr>
+						<td><a href="https://www.cve.org/" target="_blank">CVE.org</a></td>
+						<td>Base de données</td>
+						<td>Détail des vulnérabilités</td>
+					</tr>
+				</table>
+			</div>
+
+			<h2>Comment je m'organise</h2>
+			<p>
+				Je regroupe mes sources dans un lecteur de flux RSS pour tout avoir au même endroit. Quand un
+				article m'intéresse, je prends des notes et j'essaie de vérifier l'information sur une
+				deuxième source.
+			</p>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="../js/script.js"></script>
+	</body>
+</html>

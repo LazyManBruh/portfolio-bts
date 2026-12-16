@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Page introuvable - Michel Iernila</title>
+		<link rel="icon" href="images/favicon.ico">
+		<link rel="stylesheet" href="css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="index.html">Accueil</a></li>
+				<li><a href="html/formations.html">Formations</a></li>
+				<li><a href="html/experiences.html">Expériences</a></li>
+				<li><a href="html/competences.html">Compétences</a></li>
+				<li><a href="html/projets.html">Projets</a></li>
+				<li><a href="html/ctfs.html">CTFs</a></li>
+				<li><a href="html/veilles.html">Veille techno</a></li>
+				<li><a href="html/centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="html/contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<!-- page affichee quand une adresse n'existe pas -->
+			<section id="erreur">
+				<div class="code">404</div>
+				<h1>Page introuvable</h1>
+				<p>La page que vous cherchez n'existe pas ou a été déplacée.</p>
+
+				<!-- petit clin d'oeil reseau -->
+				<pre>$ ping page-demandee
+Request timed out.
+Request timed out.
+Paquets : envoyés = 2, reçus = 0, perdus = 2 (100% de perte)</pre>
+
+				<p>
+					<a class="bouton" href="index.html">Retour à l'accueil</a>
+					<a class="bouton secondaire" href="html/contact.html">Me contacter</a>
+				</p>
+			</section>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="html/contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="js/script.js"></script>
+	</body>
+</html>

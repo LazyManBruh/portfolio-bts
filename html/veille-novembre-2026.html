@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Veille novembre 2026 - Michel Iernila</title>
+		<link rel="icon" href="../images/favicon.ico">
+		<link rel="stylesheet" href="../css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="../index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="../index.html">Accueil</a></li>
+				<li><a href="formations.html">Formations</a></li>
+				<li><a href="experiences.html">Expériences</a></li>
+				<li><a href="competences.html">Compétences</a></li>
+				<li><a href="projets.html">Projets</a></li>
+				<li><a href="ctfs.html">CTFs</a></li>
+				<li><a href="veilles.html" class="actif">Veille techno</a></li>
+				<li><a href="centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<a class="retour" href="veilles.html">Retour à la veille technologique</a>
+
+			<span class="date">Veille de novembre 2026</span>
+			<h1>SSHole : une faille OpenSSH exploitée moins de 2 jours après le correctif</h1>
+			<p class="intro">
+				Début novembre, une faille a été corrigée dans OpenSSH. Sur certains systèmes Linux comme
+				Alpine, elle permettait de se connecter à des comptes sans mot de passe. Elle a été exploitée
+				très rapidement après la publication du correctif.
+			</p>
+
+			<h2>En bref</h2>
+			<div class="tableau">
+				<table class="fiche">
+					<tr>
+						<td>Produit concerné</td>
+						<td>OpenSSH (serveur sshd) sur les systèmes basés sur la bibliothèque musl, comme Alpine Linux</td>
+					</tr>
+					<tr>
+						<td>Faille</td>
+						<td>CVE-2026-123158, surnommée "SSHole"</td>
+					</tr>
+					<tr>
+						<td>Gravité</td>
+						<td>Score CVSS de 8.1</td>
+					</tr>
+					<tr>
+						<td>Exploitée ?</td>
+						<td>Oui, ajoutée au catalogue KEV de la CISA le 9 novembre 2026</td>
+					</tr>
+					<tr>
+						<td>Version corrigée</td>
+						<td>OpenSSH 10.6p2, sortie le 5 novembre 2026</td>
+					</tr>
+				</table>
+			</div>
+
+			<h2>Contexte</h2>
+			<p>
+				OpenSSH est le serveur SSH présent sur presque tous les serveurs Linux. C'est l'outil qu'on
+				utilise tous les jours pour administrer des machines à distance.
+			</p>
+			<p>
+				Alpine Linux est une distribution très légère, très utilisée pour les conteneurs Docker et les
+				images cloud. Contrairement à Debian ou Ubuntu, elle n'utilise pas la bibliothèque C classique
+				(glibc) mais une autre, appelée <strong>musl</strong>. C'est justement là que se trouve le
+				problème.
+			</p>
+
+			<h2>Comment fonctionne la faille</h2>
+			<p>
+				Sous Linux, les mots de passe sont stockés sous forme de hash dans le fichier
+				<code>/etc/shadow</code>. Quand un compte ne doit pas pouvoir se connecter par mot de passe, on
+				met souvent un <code>*</code> à la place du hash.
+			</p>
+			<p>
+				Avec musl, quand on envoie un mot de passe beaucoup trop long, la fonction qui calcule le hash
+				renvoie une erreur sous la forme d'un simple <code>*</code>. OpenSSH comparait alors ce
+				<code>*</code> avec le hash stocké... qui est aussi <code>*</code>. Les deux sont identiques,
+				donc la connexion est acceptée.
+			</p>
+			<p>
+				Donc les comptes qui étaient censés être bloqués pour la connexion par mot de passe
+				devenaient accessibles avec n'importe quel mot de passe assez long. Les comptes avec un vrai
+				mot de passe n'étaient pas concernés.
+			</p>
+
+			<h2>Une exploitation très rapide</h2>
+			<ul>
+				<li><strong>5 novembre :</strong> sortie d'OpenSSH 10.6p2 avec le correctif.</li>
+				<li><strong>Environ 4 heures après :</strong> une preuve de concept est publiée.</li>
+				<li><strong>7 novembre :</strong> GreyNoise observe la première exploitation réussie, environ
+					40 heures après le correctif.</li>
+				<li><strong>9 novembre :</strong> la CISA ajoute la faille à sa liste des vulnérabilités
+					activement exploitées.</li>
+			</ul>
+			<p>
+				Les attaquants observés faisaient de la reconnaissance, essayaient de lire les hash de mots de
+				passe et les clés SSH de root, et ajoutaient leurs propres clés dans
+				<code>authorized_keys</code> pour garder un accès. Certaines attaques étaient liées à des
+				botnets et à du minage de cryptomonnaie.
+			</p>
+
+			<h2>Comment se protéger</h2>
+			<ul>
+				<li>Mettre à jour OpenSSH en 10.6p2 (ou le paquet corrigé de sa distribution) puis redémarrer
+					le service sshd.</li>
+				<li>Désactiver la connexion par mot de passe et n'utiliser que les clés, avec
+					<code>PasswordAuthentication no</code> dans <code>/etc/ssh/sshd_config</code>.</li>
+				<li>Vérifier les connexions réussies par mot de passe sur des comptes qui ont <code>*</code>
+					dans <code>/etc/shadow</code>.</li>
+				<li>Contrôler les fichiers <code>authorized_keys</code> pour repérer des clés inconnues.</li>
+				<li>Ne pas oublier les conteneurs, routeurs et objets connectés basés sur musl (OpenWrt,
+					Buildroot, Yocto...).</li>
+			</ul>
+
+			<div class="a-retenir">
+				<h3>Ce que j'en retiens</h3>
+				<p>
+					Le délai entre le correctif et les premières attaques est de moins de deux jours. Les
+					attaquants comparent la version corrigée avec l'ancienne pour trouver la faille. On ne
+					peut donc plus se permettre d'attendre plusieurs semaines pour mettre à jour un service
+					exposé comme SSH.
+				</p>
+				<p>
+					C'est aussi intéressant de voir qu'un bug vient de la combinaison de deux logiciels (OpenSSH
+					et musl) qui fonctionnent chacun correctement de leur côté. Et comme pour MikroTik en
+					septembre, la bonne pratique reste la même : limiter qui peut accéder au SSH.
+				</p>
+			</div>
+
+			<h2>Sources</h2>
+			<ul class="sources">
+				<li><a href="https://bleepingcomputer.com/news/security/hackers-exploit-sshole-openssh-flaw-to-breach-linux-systems" target="_blank">BleepingComputer - Hackers exploit SSHole OpenSSH flaw to breach Linux systems</a></li>
+				<li><a href="https://www.helpnetsecurity.com/?p=390599" target="_blank">Help Net Security - OpenSSH flaw exploited in the wild just hours after disclosure</a></li>
+				<li><a href="https://thehackernews.com/2026/11/hackers-exploited-openssh-sshole-flaw.html" target="_blank">The Hacker News - Hackers exploited OpenSSH SSHole flaw</a></li>
+			</ul>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="../js/script.js"></script>
+	</body>
+</html>

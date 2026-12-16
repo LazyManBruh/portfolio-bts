@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Projets - Michel Iernila</title>
+		<link rel="icon" href="../images/favicon.ico">
+		<link rel="stylesheet" href="../css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="../index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="../index.html">Accueil</a></li>
+				<li><a href="formations.html">Formations</a></li>
+				<li><a href="experiences.html">Expériences</a></li>
+				<li><a href="competences.html">Compétences</a></li>
+				<li><a href="projets.html" class="actif">Projets</a></li>
+				<li><a href="ctfs.html">CTFs</a></li>
+				<li><a href="veilles.html">Veille techno</a></li>
+				<li><a href="centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<h1>Mes projets</h1>
+			<p class="intro">Mes projets scolaires, professionnels et personnels.</p>
+
+			<!-- projet 1 -->
+			<div class="bloc bloc-img">
+				<img src="../images/raspberry_switch.jpg" alt="Petit serveur branché sur un switch réseau">
+				<div class="contenu">
+					<span class="date">Stage Pandata - 2026</span>
+					<h3>Honeypot avec OpenCanary</h3>
+					<p>
+						Pendant mon stage chez Pandata, j'ai mis en place un honeypot avec OpenCanary. Un
+						honeypot est une fausse machine qui sert d'appât : elle n'a aucune utilité réelle,
+						donc toute connexion dessus est suspecte.
+					</p>
+					<p>
+						L'objectif était de pouvoir observer des tentatives de connexion et de mieux comprendre
+						l'intérêt d'un honeypot dans une démarche de cybersécurité. J'ai travaillé sous Linux,
+						configuré les différents services simulés et analysé les événements générés.
+					</p>
+					<p>
+						Ce projet m'a permis de mieux comprendre la détection et la surveillance d'un système.
+					</p>
+					<div class="tags">
+						<span>Linux</span>
+						<span>OpenCanary</span>
+						<span>Réseaux</span>
+						<span>Cybersécurité</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 2 -->
+			<div class="bloc bloc-img">
+				<img src="../images/code_css.jpg" alt="Code CSS affiché sur un écran">
+				<div class="contenu">
+					<span class="date">BTS SIO - 2026/2027</span>
+					<h3>Portfolio web</h3>
+					<p>
+						Ce portfolio est lui-même un projet réalisé dans le cadre de ma formation. L'objectif est
+						d'avoir un site qui présente mon parcours, mes compétences et mes réalisations.
+					</p>
+					<p>
+						Je l'ai fait en HTML et CSS (avec un peu de JavaScript pour le menu sur téléphone) pour
+						bien comprendre la structure d'un site et sa mise en forme. J'ai aussi travaillé sur
+						l'organisation des informations, la navigation entre les pages et l'adaptation du site
+						aux différentes tailles d'écran.
+					</p>
+					<div class="tags">
+						<span>HTML</span>
+						<span>CSS</span>
+						<span>JavaScript</span>
+						<span>Git</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 3 -->
+			<div class="bloc bloc-img">
+				<img src="../images/manette.jpg" alt="Manette de jeu vidéo">
+				<div class="contenu">
+					<span class="date">Projet personnel</span>
+					<h3>Développement d'un jeu vidéo avec Unity</h3>
+					<p>
+						Pendant plusieurs années, j'ai travaillé sur mon propre jeu vidéo avec Unity. J'ai pu
+						découvrir la programmation en C#, la création de mécaniques de jeu et la gestion des
+						différents éléments dans Unity.
+					</p>
+					<p>
+						Le projet n'a pas abouti comme je l'aurais voulu, mais j'ai beaucoup appris. Devoir
+						chercher moi-même des solutions quand quelque chose ne marchait pas m'a fait progresser
+						en programmation. J'ai aussi compris qu'un projet peut énormément changer entre l'idée
+						de départ et ce qu'on arrive vraiment à faire.
+					</p>
+					<div class="tags">
+						<span>Unity</span>
+						<span>C#</span>
+						<span>Game development</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 4 -->
+			<div class="bloc bloc-img">
+				<img src="../images/antenne.jpg" alt="Antenne radio">
+				<div class="contenu">
+					<span class="date">En cours</span>
+					<h3>Projets autour du SDR</h3>
+					<p>
+						Plus récemment, je me suis intéressé à la radio et au SDR (Software Defined Radio). Je
+						fais des petits projets pour comprendre comment fonctionnent les communications radio
+						et comment utiliser un SDR pour observer et analyser des signaux.
+					</p>
+					<p>
+						J'utilise un RTL-SDR V4 et le logiciel SDR++ pour visualiser les fréquences reçues. C'est
+						encore de l'apprentissage, mais c'est un domaine qui rejoint les réseaux et les
+						communications.
+					</p>
+					<div class="tags">
+						<span>RTL-SDR V4</span>
+						<span>SDR++</span>
+						<span>Radio</span>
+						<span>Linux</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 5 -->
+			<div class="bloc bloc-img">
+				<img src="../images/arduino.jpg" alt="Carte Arduino Uno">
+				<div class="contenu">
+					<span class="date">Bac STI2D</span>
+					<h3>Alarme connectée avec Arduino</h3>
+					<p>
+						Pendant ma formation précédente, j'ai participé à un projet d'alarme connectée avec une
+						carte Arduino. L'objectif était de faire un système capable de détecter un événement et
+						de réagir en conséquence.
+					</p>
+					<p>
+						J'ai découvert le fonctionnement des microcontrôleurs, des capteurs et des bibliothèques
+						Arduino. C'est un projet qui fait le lien entre l'électronique, la programmation et
+						l'informatique.
+					</p>
+					<div class="tags">
+						<span>Arduino</span>
+						<span>C/C++</span>
+						<span>Électronique</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 6 -->
+			<div class="bloc bloc-img">
+				<img src="../images/code.jpg" alt="Code affiché sur un écran d'ordinateur">
+				<div class="contenu">
+					<span class="date">Régulièrement</span>
+					<h3>Scripts et programmation</h3>
+					<p>
+						En dehors de mes projets principaux, je fais souvent des petits exercices et programmes
+						en Python, C# ou PowerShell. Ils sont souvent simples, mais ça me permet de travailler la
+						logique et de tester des idées.
+					</p>
+					<p>
+						J'utilise aussi la programmation pour automatiser certaines tâches ou faire des petits
+						outils dont j'ai besoin dans mes autres projets. Une partie est sur mon
+						<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>.
+					</p>
+					<div class="tags">
+						<span>Python</span>
+						<span>C#</span>
+						<span>PowerShell</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- projet 7 -->
+			<div class="bloc bloc-img">
+				<img src="../images/loupe.jpg" alt="Loupe">
+				<div class="contenu">
+					<span class="date">En cours</span>
+					<h3>Création d'un ARG</h3>
+					<p>
+						Un de mes projets en cours est la création d'un <strong>ARG (Alternate Reality Game)</strong>.
+						C'est une histoire interactive où les participants doivent chercher eux-mêmes des
+						informations, résoudre des énigmes et faire des liens entre différents éléments pour
+						comprendre l'histoire petit à petit.
+					</p>
+					<p>
+						Je réfléchis aux différents supports possibles : un site web, des messages, des fichiers
+						ou des éléments cachés. Ce projet me fait travailler l'écriture, la création d'énigmes et
+						la manière de guider quelqu'un sans lui donner directement la solution.
+					</p>
+					<div class="tags">
+						<span>Web</span>
+						<span>HTML/CSS</span>
+						<span>Énigmes</span>
+						<span>Narration interactive</span>
+						<span>OSINT</span>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="../js/script.js"></script>
+	</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Veille septembre 2026 - Michel Iernila</title>
+		<link rel="icon" href="../images/favicon.ico">
+		<link rel="stylesheet" href="../css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="../index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="../index.html">Accueil</a></li>
+				<li><a href="formations.html">Formations</a></li>
+				<li><a href="experiences.html">Expériences</a></li>
+				<li><a href="competences.html">Compétences</a></li>
+				<li><a href="projets.html">Projets</a></li>
+				<li><a href="ctfs.html">CTFs</a></li>
+				<li><a href="veilles.html" class="actif">Veille techno</a></li>
+				<li><a href="centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<a class="retour" href="veilles.html">Retour à la veille technologique</a>
+
+			<span class="date">Veille de septembre 2026</span>
+			<h1>MikroTik : des routeurs pris en main par SSH sans mot de passe</h1>
+			<p class="intro">
+				Début septembre, plusieurs failles ont été publiées dans RouterOS, le système des routeurs
+				MikroTik. Deux d'entre elles, utilisées ensemble, permettent de se connecter en SSH sans
+				authentification et de prendre le contrôle total du routeur.
+			</p>
+
+			<!-- resume rapide de la faille -->
+			<h2>En bref</h2>
+			<div class="tableau">
+				<table class="fiche">
+					<tr>
+						<td>Produit concerné</td>
+						<td>MikroTik RouterOS (versions 6 et 7)</td>
+					</tr>
+					<tr>
+						<td>Failles principales</td>
+						<td>CVE-2026-67276 (contournement de l'authentification SSH) et CVE-2026-86060 (élévation de privilèges)</td>
+					</tr>
+					<tr>
+						<td>Gravité</td>
+						<td>Critique, score CVSS de 9.2 pour les deux</td>
+					</tr>
+					<tr>
+						<td>Surnom</td>
+						<td>"MikroTrick"</td>
+					</tr>
+					<tr>
+						<td>Exploitée ?</td>
+						<td>Oui, attaques observées depuis au moins le 2 septembre 2026 (alerte du CERT Polska)</td>
+					</tr>
+					<tr>
+						<td>Versions corrigées</td>
+						<td>6.49.21, 7.23.4 (long-term) et 7.24.2 (stable)</td>
+					</tr>
+				</table>
+			</div>
+
+			<h2>Contexte</h2>
+			<p>
+				MikroTik est une marque de routeurs très utilisée, aussi bien chez les petites entreprises que
+				chez les fournisseurs d'accès, parce que le matériel est pas cher et très complet. Le problème,
+				c'est que beaucoup de ces routeurs ont leur interface d'administration (SSH, WebFig, Winbox)
+				accessible directement depuis Internet.
+			</p>
+			<p>
+				Au total, six failles ont été publiées en même temps dans le cycle de correctifs de septembre.
+				Celles qui posent le plus de problème sont les deux qui touchent la connexion SSH.
+			</p>
+
+			<h2>Comment fonctionne l'attaque</h2>
+			<h3>1. Se connecter sans la clé privée (CVE-2026-67276)</h3>
+			<p>
+				En SSH, on peut se connecter avec une paire de clés : la clé publique est enregistrée sur le
+				routeur et seule la personne qui a la clé privée peut se connecter. Une clé publique RSA est
+				composée de deux nombres : le <strong>modulus</strong> et l'<strong>exposant</strong>.
+			</p>
+			<p>
+				RouterOS vérifiait seulement le type de clé et le modulus, mais pas correctement l'exposant.
+				Un attaquant qui connaît le nom d'utilisateur et le modulus de la clé publique (une clé
+				publique, par définition, n'est pas secrète) peut donc fabriquer une fausse clé avec une
+				fausse signature que le routeur accepte. Il n'a pas besoin de la clé privée.
+			</p>
+
+			<h3>2. Devenir administrateur (CVE-2026-86060)</h3>
+			<p>
+				La deuxième faille vient d'un nom d'utilisateur spécialement construit (commençant par un
+				caractère normalement interdit). Il est mal traité pendant la connexion SSH et permet de
+				modifier les droits de la session pour obtenir tous les droits d'administration.
+			</p>
+			<p>
+				Avec les deux failles ensemble, un attaquant sur Internet peut donc prendre le contrôle
+				complet d'un routeur dont le SSH est exposé, sans connaître aucun mot de passe.
+			</p>
+
+			<h2>Les conséquences</h2>
+			<p>Une fois administrateur du routeur, l'attaquant peut par exemple :</p>
+			<ul>
+				<li>modifier les serveurs DNS pour rediriger les utilisateurs vers de faux sites</li>
+				<li>intercepter ou rediriger le trafic du réseau</li>
+				<li>créer des tunnels pour garder un accès à distance</li>
+				<li>changer les règles du pare-feu</li>
+				<li>rebondir vers les autres machines du réseau interne.</li>
+			</ul>
+			<p>
+				Comme le routeur est le point d'entrée du réseau, c'est un des pires équipements à se faire
+				prendre.
+			</p>
+
+			<h2>Comment se protéger</h2>
+			<ul>
+				<li>Mettre à jour RouterOS vers une version corrigée (6.49.21, 7.23.4 ou 7.24.2), par exemple
+					avec <code>/system package update check-for-updates</code>.</li>
+				<li>Ne pas exposer le SSH ni WebFig sur Internet, ou alors seulement pour des adresses IP de
+					confiance, ou passer par un VPN (WireGuard par exemple).</li>
+				<li>Désactiver les services d'administration qui ne servent pas.</li>
+				<li>Vérifier les logs : une connexion avec l'utilisateur <code>-2</code> ou la création d'un
+					compte inconnu (par exemple <code>ops</code>) sont des signes de compromission.</li>
+				<li>Si le routeur a été compromis, le réinstaller complètement au lieu de restaurer une
+					sauvegarde, et changer tous les mots de passe et clés SSH.</li>
+			</ul>
+
+			<div class="a-retenir">
+				<h3>Ce que j'en retiens</h3>
+				<p>
+					Ce qui m'a le plus marqué, c'est qu'un mot de passe solide ou une authentification par clé
+					ne protège de rien quand la faille est dans l'authentification elle-même. La vraie
+					protection, c'est de ne pas exposer l'administration des équipements sur Internet.
+				</p>
+				<p>
+					En cours de SISR, on configure souvent l'accès SSH aux équipements réseau. Cette faille
+					montre pourquoi il faut limiter l'accès à un réseau d'administration dédié et garder les
+					équipements à jour.
+				</p>
+			</div>
+
+			<h2>Sources</h2>
+			<ul class="sources">
+				<li><a href="https://www.malwarebytes.com/blog/news/2026/09/mikrotik-routers-can-be-taken-over-without-password" target="_blank">Malwarebytes - MikroTik router flaws allow takeover without a password</a></li>
+				<li><a href="https://secpod.com/learn/security-research/mikro-tik-router-os-under-attack-critical-ssh-vulnerabilities-enable-router-takeover" target="_blank">SecPod - MikroTik RouterOS Under Attack</a></li>
+				<li><a href="https://www.sentinelone.com/vulnerability-database/cve-2026-67276/" target="_blank">SentinelOne - CVE-2026-67276</a></li>
+			</ul>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="../js/script.js"></script>
+	</body>
+</html>

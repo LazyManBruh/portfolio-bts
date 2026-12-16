@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Veille octobre 2026 - Michel Iernila</title>
+		<link rel="icon" href="../images/favicon.ico">
+		<link rel="stylesheet" href="../css/style.css">
+	</head>
+	<body>
+		<header>
+			<div>
+				<div class="nom"><a href="../index.html">Michel Iernila</a></div>
+				<div class="sous-titre">Étudiant en BTS SIO - option SISR</div>
+			</div>
+			<button id="btn-menu">Menu</button>
+		</header>
+
+		<nav>
+			<ul>
+				<li><a href="../index.html">Accueil</a></li>
+				<li><a href="formations.html">Formations</a></li>
+				<li><a href="experiences.html">Expériences</a></li>
+				<li><a href="competences.html">Compétences</a></li>
+				<li><a href="projets.html">Projets</a></li>
+				<li><a href="ctfs.html">CTFs</a></li>
+				<li><a href="veilles.html" class="actif">Veille techno</a></li>
+				<li><a href="centres-interets.html">Centres d'intérêt</a></li>
+				<li><a href="contact.html">Contact</a></li>
+			</ul>
+		</nav>
+
+		<main>
+			<a class="retour" href="veilles.html">Retour à la veille technologique</a>
+
+			<span class="date">Veille d'octobre 2026</span>
+			<h1>PHP : deux failles critiques d'exécution de code à distance</h1>
+			<p class="intro">
+				Le 20 octobre, l'équipe de PHP a annoncé deux failles critiques, avec des correctifs prévus pour
+				le lendemain. Dès le 22 octobre, le CERT-FR signalait des preuves de concept et des tentatives
+				d'exploitation.
+			</p>
+
+			<h2>En bref</h2>
+			<div class="tableau">
+				<table class="fiche">
+					<tr>
+						<td>Produit concerné</td>
+						<td>PHP (toutes les versions de 5.x à 8.5.x)</td>
+					</tr>
+					<tr>
+						<td>Failles</td>
+						<td>CVE-2026-109618 et CVE-2026-109619, puis CVE-2026-115560 ajoutée le 26 octobre</td>
+					</tr>
+					<tr>
+						<td>Risque</td>
+						<td>Exécution de code arbitraire à distance</td>
+					</tr>
+					<tr>
+						<td>Alerte officielle</td>
+						<td>CERT-FR, alerte CERTFR-2026-ALE-014 du 21 octobre 2026</td>
+					</tr>
+					<tr>
+						<td>Exploitée ?</td>
+						<td>Oui, tentatives d'exploitation observées sur certains déploiements de PHP</td>
+					</tr>
+					<tr>
+						<td>Versions corrigées</td>
+						<td>8.2.35, 8.3.36, 8.4.27 et 8.5.12</td>
+					</tr>
+				</table>
+			</div>
+
+			<h2>Contexte</h2>
+			<p>
+				PHP est le langage utilisé côté serveur par une grande partie des sites Web, notamment tous les
+				sites sous WordPress. Une faille dans PHP touche donc énormément de serveurs, et pas seulement
+				ceux qui ont un code mal écrit : c'est le moteur lui-même qui est vulnérable.
+			</p>
+			<p>
+				Ce qui est inhabituel ici, c'est que PHP a prévenu un jour à l'avance, avec une heure précise de
+				publication des correctifs (le 21 octobre à 16h, heure de Paris). Ça laissait aux
+				administrateurs le temps de se préparer à mettre à jour très vite.
+			</p>
+
+			<h2>Les failles</h2>
+			<p>
+				Les deux failles principales (CVE-2026-109618 et CVE-2026-109619) permettent à un attaquant
+				d'exécuter du code sur le serveur à distance. Les détails techniques n'ont pas été tous
+				publiés, mais les contournements proposés par PHP donnent des indices : ils concernent la
+				limite de mémoire, la taille des requêtes POST, le suivi de l'envoi de fichiers
+				(<code>session.upload_progress</code>) et la gestion des erreurs fatales.
+			</p>
+			<p>
+				Une troisième faille (CVE-2026-115560) a été ajoutée quelques jours plus tard. Elle est jugée
+				peu probable à exploiter, car il faut une combinaison particulière de configuration et de code.
+			</p>
+			<p>
+				En même temps, PHP a rappelé que les versions 5.x, 7.x, 8.0 et 8.1 ne sont plus supportées :
+				elles sont vulnérables et ne recevront <strong>aucun correctif</strong>.
+			</p>
+
+			<h2>Comment se protéger</h2>
+			<ul>
+				<li>Mettre à jour PHP vers 8.2.35, 8.3.36, 8.4.27 ou 8.5.12 (ou plus récent).</li>
+				<li>Migrer les serveurs encore en PHP 7 ou 8.1 vers une version supportée.</li>
+				<li>Vérifier la version installée avec <code>php -v</code> sur le serveur.</li>
+				<li>En attendant la mise à jour, appliquer les contournements de PHP dans le
+					<code>php.ini</code>, par exemple <code>session.upload_progress.enabled = 0</code>, puis
+					redémarrer PHP-FPM ou le serveur Web.</li>
+				<li>Penser aux logiciels qui embarquent leur propre PHP (le NCSC néerlandais tient une liste
+					des produits concernés).</li>
+				<li>Surveiller les logs du serveur Web pour repérer des requêtes suspectes.</li>
+			</ul>
+
+			<div class="a-retenir">
+				<h3>Ce que j'en retiens</h3>
+				<p>
+					Cette veille m'a montré l'importance de savoir rapidement quelle version d'un logiciel tourne
+					sur chaque serveur. Sans inventaire à jour, impossible de savoir quels serveurs sont
+					vulnérables le jour où une faille sort.
+				</p>
+				<p>
+					Ça montre aussi le problème des vieilles versions : un serveur resté en PHP 7 ne pourra
+					jamais être corrigé, il faut le migrer. C'est directement lié à la compétence "gérer le
+					patrimoine informatique" du BTS.
+				</p>
+			</div>
+
+			<h2>Sources</h2>
+			<ul class="sources">
+				<li><a href="https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank">CERT-FR - Alerte CERTFR-2026-ALE-014 : Multiples vulnérabilités dans PHP</a></li>
+				<li><a href="https://cert.cyber.gouv.fr/alerte/" target="_blank">CERT-FR - Liste des alertes de sécurité</a></li>
+			</ul>
+		</main>
+
+		<footer>
+			<p>
+				<a href="https://github.com/LazyManBruh" target="_blank">GitHub</a>
+				<a href="https://www.linkedin.com/in/michel-iernila-7b2972342" target="_blank">LinkedIn</a>
+				<a href="contact.html">Contact</a>
+			</p>
+			<p>Michel Iernila - BTS SIO SISR - 2026/2027</p>
+		</footer>
+
+		<button id="haut">Haut</button>
+		<script src="../js/script.js"></script>
+	</body>
+</html>
